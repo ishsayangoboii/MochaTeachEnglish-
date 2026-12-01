@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 5 English: Health & Environment Cafe</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  :root {
+    --bg-cream: #F8F3EC;
+    --card-beige: #EFE6D8;
+    --card-light: #FCF9F5;
+    --coffee-dark: #4A3222;
+    --coffee-med: #7A543E;
+    --coffee-light: #B8977E;
+    --caramel: #C68B59;
+    --caramel-hover: #B07645;
+    --mint-success: #5B8C5A;
+    --mint-bg: #E4EFE3;
+    --berry-error: #C0564B;
+    --berry-bg: #F9E5E3;
+    --disabled-bg: #D8CFC2;
+    --disabled-text: #9C8F7E;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-cream);
+    background-image: radial-gradient(#E3D7C6 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--coffee-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  h1, h2, h3, .btn-font {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 720px;
+    background: var(--card-light);
+    border: 3px solid var(--coffee-light);
+    border-radius: 28px;
+    box-shadow: 0 12px 30px rgba(74, 50, 34, 0.12);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Bear Mascot Styling */
+  .bear-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card-beige);
+    padding: 16px 20px;
+    border-radius: 20px;
+    border: 2px solid #DECDB9;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .bear-avatar {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .bear-celebrate {
+    animation: bounceBear 0.6s ease infinite alternate;
+  }
+
+  .bear-thinking {
+    animation: tiltBear 1.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes bounceBear {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-10px) scale(1.06); }
+  }
+
+  @keyframes tiltBear {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(5deg); }
+  }
+
+  .speech-bubble {
+    background: #FFFFFF;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 2px solid var(--coffee-light);
+    position: relative;
+    flex-grow: 1;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .speech-bubble.clue {
+    background: #FFF9EB;
+    border-color: var(--caramel);
+  }
+
+  .speech-bubble.correct {
+    background: var(--mint-bg);
+    border-color: var(--mint-success);
+    color: #2E4E2D;
+  }
+
+  .speech-bubble.wrong {
+    background: var(--berry-bg);
+    border-color: var(--berry-error);
+    color: #6B2821;
+  }
+
+  /* Buttons */
+  button {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    background-color: var(--caramel);
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 var(--coffee-med);
+    transition: all 0.15s ease;
+  }
+
+  button:hover:not(:disabled) {
+    background-color: var(--caramel-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--coffee-med);
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--coffee-med);
+  }
+
+  button:disabled {
+    background-color: var(--disabled-bg);
+    color: var(--disabled-text);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    background-color: var(--coffee-med);
+    box-shadow: 0 4px 0 var(--coffee-dark);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: #63422F;
+    box-shadow: 0 6px 0 var(--coffee-dark);
+  }
+
+  /* Login Screen */
+  .login-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .login-header h1 {
+    font-size: 2rem;
+    color: var(--coffee-dark);
+    margin-bottom: 6px;
+  }
+
+  .login-header p {
+    color: var(--coffee-med);
+    font-weight: 600;
+  }
+
+  .input-group {
+    margin-bottom: 18px;
+  }
+
+  .input-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--coffee-dark);
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--coffee-light);
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    background: #FFFFFF;
+    color: var(--coffee-dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-group input:focus {
+    border-color: var(--caramel);
+  }
+
+  .login-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .login-actions button {
+    flex: 1;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed #DECDB9;
+  }
+
+  .badge {
+    background: var(--card-beige);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--coffee-dark);
+    border: 1.5px solid var(--coffee-light);
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 12px;
+    background: var(--card-beige);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: var(--caramel);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Question Area */
+  .q-tag {
+    display: inline-block;
+    background: var(--coffee-med);
+    color: #FFF;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .q-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .q-text u {
+    text-decoration-color: var(--caramel);
+    text-decoration-thickness: 3px;
+    background: #FFF3E0;
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+
+  /* Options Grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .option-btn {
+    background: #FFFFFF;
+    color: var(--coffee-dark);
+    border: 2px solid var(--coffee-light);
+    box-shadow: 0 3px 0 #DECDB9;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    padding: 14px 18px;
+    border-radius: 16px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--card-beige);
+    border-color: var(--caramel);
+    box-shadow: 0 4px 0 var(--caramel);
+  }
+
+  .option-btn.selected {
+    background: #F4E6D4;
+    border-color: var(--caramel);
+  }
+
+  .option-btn.correct-ans {
+    background: var(--mint-bg) !important;
+    border-color: var(--mint-success) !important;
+    color: #2E4E2D !important;
+    box-shadow: 0 3px 0 var(--mint-success) !important;
+  }
+
+  .option-btn.wrong-ans {
+    background: var(--berry-bg) !important;
+    border-color: var(--berry-error) !important;
+    color: #6B2821 !important;
+    box-shadow: 0 3px 0 var(--berry-error) !important;
+  }
+
+  /* Fill in the blank */
+  .fill-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .fill-box input {
+    flex: 1;
+    padding: 14px 16px;
+    border: 2px solid var(--coffee-light);
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: var(--coffee-dark);
+  }
+
+  .fill-box input:focus {
+    outline: none;
+    border-color: var(--caramel);
+  }
+
+  /* Navigation Footer */
+  .quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 2px dashed #DECDB9;
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    animation: fall 1.5s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(450px) rotate(540deg); opacity: 0; }
+  }
+
+  /* Leaderboard Table */
+  .leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    background: #FFFFFF;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--coffee-light);
+  }
+
+  .leaderboard-table th {
+    background: var(--coffee-med);
+    color: #FFFFFF;
+    padding: 12px;
+    text-align: left;
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  .leaderboard-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--card-beige);
+    font-weight: 600;
+  }
+
+  .leaderboard-table tr:nth-child(even) {
+    background: #FAF5EE;
+  }
+
+  .highlight-row {
+    background: #FFF3D6 !important;
+    font-weight: 700;
+  }
+
+  .summary-box {
+    text-align: center;
+    background: var(--card-beige);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .summary-score {
+    font-size: 2.5rem;
+    font-family: 'Fredoka', sans-serif;
+    color: var(--coffee-dark);
+    margin: 6px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="app-container">
+
+  <!-- SCREEN 1: LOGIN -->
+  <div id="login-screen">
+    <div class="login-header">
+      <h1>☕ Barista Bear's English Cafe</h1>
+      <p>Form 5 (SPM) • Health & Environment Challenge (20 Tasks)</p>
+    </div>
+
+    <div class="bear-wrapper">
+      <div class="bear-avatar" id="login-bear"></div>
+      <div class="speech-bubble">
+        <strong>Welcome, student!</strong> Enter your <strong>Name</strong> and <strong>Class</strong> below to unlock the Start button. You get <strong>2 attempts</strong> per question—I'll give you a clue if you miss the first try!
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="player-name">Student Name</label>
